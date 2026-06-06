@@ -1,0 +1,1 @@
+AI generated project that receives location data from an ESP32 and saves it as GPX.
