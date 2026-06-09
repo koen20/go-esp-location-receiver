@@ -17,10 +17,12 @@ ARG USER_UID=1001
 # Create the user
 RUN adduser -u $USER_UID -D $USERNAME
 
-WORKDIR /
+WORKDIR /app
 
-COPY --from=build /go-esp-location-receiver /go-esp-location-receiver
+RUN chown -R $USERNAME:$USERNAME /app 
+
+COPY --from=build /go-esp-location-receiver /app/go-esp-location-receiver
 
 USER $USERNAME
 
-CMD ["/go-esp-location-receiver"]
+CMD ["/app/go-esp-location-receiver"]
