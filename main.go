@@ -55,7 +55,7 @@ func main() {
 		log.Fatalf("Failed to create output directory: %v", err)
 	}
 
-	http.HandleFunc("/upload", handleUpload)
+	http.HandleFunc("/", handleUpload)
 
 	log.Printf("Starting server on port %s...", port)
 	if err := http.ListenAndServe(port, nil); err != nil {
